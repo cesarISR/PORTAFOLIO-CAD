@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Universitario | Cesar Israel Moreno Camacho</title>
+  <style>
+    :root {
+      --bg-dark: #080a0f;
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-hover-border: rgba(41, 151, 255, 0.5);
+      --accent-blue: #2997ff;
+      --accent-cyan: #64d2ff;
+      --accent-glow: rgba(41, 151, 255, 0.3);
+      --text-main: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --uaa-gold: #f5d061;
+      --uaa-bg: rgba(245, 208, 97, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: 
+        radial-gradient(circle at 50% 0%, rgba(41, 151, 255, 0.15), transparent 50%),
+        linear-gradient(rgba(8, 10, 15, 0.78), rgba(8, 10, 15, 0.88)),
+        url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 50px 20px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    /* ETIQUETA SUPERIOR */
+    .portfolio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(41, 151, 255, 0.1);
+      border: 1px solid rgba(41, 151, 255, 0.3);
+      color: var(--accent-cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .portfolio-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    /* HERO HEADER GLASS APPLE */
+    .hero-header {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 50px 45px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(35px);
+      -webkit-backdrop-filter: blur(35px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .user-name {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .user-career {
+      font-size: 1.3rem;
+      font-weight: 500;
+      background: linear-gradient(90deg, #64d2ff, #2997ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .uaa-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--uaa-bg);
+      border: 1px solid rgba(245, 208, 97, 0.25);
+      color: var(--uaa-gold);
+      font-size: 0.82rem;
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    /* SOBRE MÍ */
+    .about-section {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 32px 40px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(35px);
+      -webkit-backdrop-filter: blur(35px);
+    }
+
+    .section-title {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .about-text {
+      color: #e1e1e6;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* BARRA FLOTANTE DE PESTAÑAS PRINCIPALES */
+    .main-tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .main-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px;
+      border-radius: 99px;
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(35px);
+    }
+
+    .main-tab-btn {
+      padding: 12px 28px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .main-tab-btn:hover { color: var(--text-main); }
+
+    .main-tab-btn.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* SUB-PESTAÑAS PÍLDORA TRANSPARENTES */
+    .sub-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .sub-tab-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 9px 24px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(25px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sub-tab-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-blue), #005bb5);
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 4px 25px var(--accent-glow);
+    }
+
+    /* VISTAS */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.4s ease; }
+
+    .placeholder-box {
+      background: var(--glass-bg);
+      border: 1px dashed var(--glass-border);
+      border-radius: 28px;
+      padding: 70px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      backdrop-filter: blur(35px);
+    }
+
+    /* GRID Y TARJETAS CRISTAL APPLE */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      overflow: hidden;
+      backdrop-filter: blur(35px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--glass-hover-border);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .card-thumb-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--glass-border);
+      display: block;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .card-thumb-placeholder {
+      height: 195px;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .card-content { padding: 24px 26px; }
+
+    .card-num {
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .click-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    /* VENTANA MODAL ESTILO APPLE */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: rgba(18, 22, 32, 0.95);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+      transform: scale(0.94);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .modal-header { margin-bottom: 25px; }
+    .modal-badge { color: var(--accent-cyan); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .modal-title { font-size: 2rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .modal-text { color: #d2d2d7; font-size: 1rem; line-height: 1.6; margin-bottom: 25px; }
+
+    .tech-specs-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+    }
+
+    .tech-specs-title { font-size: 0.85rem; text-transform: uppercase; color: var(--accent-cyan); font-weight: 700; margin-bottom: 12px; letter-spacing: 0.05em; }
+    .tech-specs-list { list-style: none; color: var(--text-secondary); font-size: 0.92rem; }
+    .tech-specs-list li { margin-bottom: 8px; display: flex; gap: 8px; }
+    .tech-specs-list li strong { color: #ffffff; }
+
+    /* GALERÍA DE FOTOS DENTRO DEL MODAL */
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 12px 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ENCABEZADO PRINCIPAL -->
+    <header class="hero-header">
+      <div class="portfolio-badge">Portafolio Académico de Ingeniería</div>
+      <h1 class="user-name">Cesar Israel Moreno Camacho</h1>
+      <div class="user-career">Ingeniería en Diseño Mecánico</div>
+      <div class="uaa-tag">🎓 Universidad Autónoma de Aguascalientes</div>
+    </header>
+
+    <!-- SOBRE ESTE PORTAFOLIO -->
+    <section class="about-section">
+      <h2 class="section-title">Sobre este Portafolio</h2>
+      <p class="about-text">
+        Bienvenido a mi <strong>Portafolio Universitario de Ingeniería en Diseño Mecánico</strong>. Este sitio reúne la documentación técnica, desarrollo de piezas paramétricas 3D y ensambles mecánicos realizados durante mi formación académica en la Universidad Autónoma de Aguascalientes, sirviendo como registro de mis proyectos y competencias en SolidWorks.
+      </p>
+    </section>
+
+    <!-- PESTAÑAS PRINCIPALES DE MATERIAS -->
+    <div class="main-tabs-wrapper">
+      <nav class="main-tabs">
+        <button class="main-tab-btn" onclick="switchMainTab('cad1', this)">CAD 1</button>
+        <button class="main-tab-btn active" onclick="switchMainTab('cad2', this)">Diseño Asistido por Computadora 2 (CAD 2)</button>
+      </nav>
+    </div>
+
+    <!-- VISTA CAD 1 -->
+    <div id="cad1" class="tab-view">
+      <div class="placeholder-box">
+        <h3>Próximamente...</h3>
+        <p>Esta sección se actualizará próximamente con el catálogo de trabajos correspondientes a la asignatura de CAD 1.</p>
+      </div>
+    </div>
+
+    <!-- VISTA CAD 2 -->
+    <div id="cad2" class="tab-view active">
+      
+      <!-- SUB-PESTAÑAS EN CAD 2 -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn" onclick="switchSubTab('disenos3d', this)">Diseños 3D (6)</button>
+        <button class="sub-tab-btn active" onclick="switchSubTab('ensambles3d', this)">Ensambles 3D (5)</button>
+        <button class="sub-tab-btn" onclick="switchSubTab('proyecto', this)">PROYECTO INTEGRADOR</button>
+      </div>
+
+      <!-- SUB-VISTA: DISEÑOS 3D -->
+      <div id="disenos3d" class="sub-tab-view" style="display: none;">
+        <div class="projects-grid">
+          
+          <!-- PROYECTO 01: CAJA DE CARTÓN -->
+          <div class="project-card" onclick="openModal('cajaModal')">
+            <img src="CAJA(ISOMETRICO).png" alt="Caja de Cartón 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 CAJA(ISOMETRICO).png</div>
+            
+            <div class="card-content">
+              <div class="card-num">Proyecto 01</div>
+              <h3 class="card-title">Caja de Cartón (Empaque Armable)</h3>
+              <p class="card-desc">Diseño de empaque en módulo de chapa metálica con desarrollo plano, dobladillos de refuerzo y solapas de encaje.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- PROYECTO 02: PICO -->
+          <div class="project-card" onclick="openModal('picoModal')">
+            <img src="PICO(ISOMETRICO).png" alt="Herramienta Pico 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 PICO(ISOMETRICO).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Proyecto 02</div>
+              <h3 class="card-title">Herramienta: Pico (Modelo Truper)</h3>
+              <p class="card-desc">Geometría de forja con recubrimientos (loft), nervios estructurales y relieve de marca en superficie cilíndrica.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- PROYECTO 03: BROCA -->
+          <div class="project-card" onclick="openModal('brocaModal')">
+            <img src="BROCA(ISOMETRICO).png" alt="Broca Helicoidal 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 BROCA(ISOMETRICO).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Proyecto 03</div>
+              <h3 class="card-title">Broca / Cortador Helicoidal (Truper 3/4")</h3>
+              <p class="card-desc">Herramienta de maquinado con canal helicoidal por corte de barrido, matriz circular de flautas y grabado técnico paramétrico.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- PROYECTO 04: FOCOS -->
+          <div class="project-card" onclick="openModal('focoModal')">
+            <img src="FOCO(OG).png" alt="Foco Clásico OG 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 FOCO(OG).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Proyecto 04</div>
+              <h3 class="card-title">Focos y Bombillas (4 Variantes)</h3>
+              <p class="card-desc">Colección de cuerpos de revolución con rosca Edison paramétrica, domos de cristal y 4 configuraciones geométricas (OG, Ahorrador, Flama y 3 Picos).</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- PROYECTO 05: PIEZAS CIRCULARES -->
+          <div class="project-card" onclick="openModal('circuloModal')">
+            <img src="CIRCULO(OG).png" alt="Componente Circular 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 CIRCULO(OG).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Proyecto 05</div>
+              <h3 class="card-title">Componente Circular Paramétrico (4 Config.)</h3>
+              <p class="card-desc">Familia de distribuidores circulares con matriz radial de casquillos (6, 3, 2 y 1 elementos) y personalización de materiales (Acero, Cobre y Latón).</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- PROYECTO 06: RINES AUTOMOTRICES -->
+          <div class="project-card" onclick="openModal('rinModal')">
+            <img src="RIN(OG).png" alt="Rin Automotriz 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 RIN(OG).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Proyecto 06</div>
+              <h3 class="card-title">Rines Automotrices (3 Versiones)</h3>
+              <p class="card-desc">Modelado paramétrico de rines automotrices de aluminio y ensambles de neumáticos: versión clásica de 5 brazos, multirradio deportivo y estructura CAD.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SUB-VISTA: ENSAMBLES 3D -->
+      <div id="ensambles3d" class="sub-tab-view" style="display: block;">
+        <div class="projects-grid">
+
+          <!-- ENSAMBLE 01: MOTOR V8 -->
+          <div class="project-card" onclick="openModal('motorModal')">
+            <img src="MOTOR(ENSAMBLAJE).png" alt="Ensamble Motor V8 3D" class="card-thumb-img" onerror="handleImgError(this)">
+            <div class="card-thumb-placeholder" style="display:none;">📷 MOTOR(ENSAMBLAJE).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Ensamble 01</div>
+              <h3 class="card-title">Ensamble Cinemático: Motor V8</h3>
+              <p class="card-desc">Mecanismo alternativo compuesto por 8 pistones, bielas forjadas y cigüeñal central montados en monoblock semi-transparente.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- ENSAMBLE 02: MECANISMO DE PÉNDULO -->
+          <div class="project-card" onclick="openModal('penduloModal')">
+            <img src="PENDULO(OG).png" alt="Mecanismo de Péndulo 3D" class="card-thumb-img" onerror="handleImgError(this, 'PENDULO(ENSAMBLE).png', 'Captura_de_pantalla_2026-12-15_210236.png')">
+            <div class="card-thumb-placeholder" style="display:none;">📷 PENDULO(OG).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Ensamble 02</div>
+              <h3 class="card-title">Mecanismo de Péndulo Oscilante</h3>
+              <p class="card-desc">Ensamble mecánico cinemático con libertad de rotación angular, relaciones de posición concéntricas y análisis de movimiento pendular.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- ENSAMBLE 03: CARRETILLA INDUSTRIAL -->
+          <div class="project-card" onclick="openModal('carretillaModal')">
+            <img src="CARRETILLA(CAJA).png" alt="Carretilla Industrial 3D" class="card-thumb-img" onerror="handleImgError(this, 'CARRETILLA(BASE).png', 'CARRETILLA(RIN).png')">
+            <div class="card-thumb-placeholder" style="display:none;">📷 CARRETILLA(CAJA).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Ensamble 03</div>
+              <h3 class="card-title">Carretilla Industrial</h3>
+              <p class="card-desc">Estructura tubular soldada, tolva de chapa conformada, rueda neumática y ensamble de eje con rodamiento.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- ENSAMBLE 04: NAVE STAR WARS -->
+          <div class="project-card" onclick="openModal('naveModal')">
+            <img src="NAVE(ENSAMBLE).png" alt="Nave Star Wars 3D" class="card-thumb-img" onerror="handleImgError(this, 'NAVE(FICHA).png', 'NAVE(ART1).png')">
+            <div class="card-thumb-placeholder" style="display:none;">📷 NAVE(ENSAMBLE).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Ensamble 04</div>
+              <h3 class="card-title">Nave Espacial Conceptual (Star Wars)</h3>
+              <p class="card-desc">Ensamble complejo multielemento de nave espacial con fuselaje aerodinámico, alas articuladas, propulsores y acoplamiento mecánico de precisión.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+          <!-- ENSAMBLE 05: F1 LOTUS 1968 -->
+          <div class="project-card" onclick="openModal('f1Modal')">
+            <img src="F1(ENSAMBLE).png" alt="F1 Lotus 1968 3D" class="card-thumb-img" onerror="handleImgError(this, 'F1(CARROSERIA).png', 'F1(CHASIS).png')">
+            <div class="card-thumb-placeholder" style="display:none;">📷 F1(ENSAMBLE).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Ensamble 05</div>
+              <h3 class="card-title">Monoplaza F1 Lotus 49 (1968)</h3>
+              <p class="card-desc">Modelado histórico de alta precisión: monocasco de aluminio, carrocería aerodinámica, esqueleto tubular de suspensión y acoplamientos mecánicos.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SUB-VISTA: PROYECTO INTEGRADOR -->
+      <div id="proyecto" class="sub-tab-view" style="display: none;">
+        <div class="projects-grid">
+          
+          <!-- PROYECTO INTEGRADOR: JUGUETE AUTÓMATA (DRAGÓN) -->
+          <div class="project-card" onclick="openModal('automataModal')">
+            <img src="DRAGON(ENSAMBLE).png" alt="Autómata Dragón de Madera 3D" class="card-thumb-img" onerror="handleImgError(this, 'DRAGON(CUERPO).png', 'DRAGON(LEBAS).png')">
+            <div class="card-thumb-placeholder" style="display:none;">📷 DRAGON(ENSAMBLE).png</div>
+
+            <div class="card-content">
+              <div class="card-num">Proyecto Integrador</div>
+              <h3 class="card-title">Juguete Autómata: Dragón Articulado de Madera</h3>
+              <p class="card-desc">Mecanismo cinemático integrador compuesto por árbol de levas excéntricas, seguidores de movimiento y articulación de alas/cuerpo.</p>
+              <div class="click-hint">🔍 Haz clic para ver detalles y capturas CAD ➔</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODALES DE DISEÑOS 3D -->
+
+  <!-- MODAL PROYECTO 01: CAJA DE CARTÓN -->
+  <div id="cajaModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Diseño 3D • Proyecto #01</div>
+        <h2 class="modal-title">Caja de Cartón (Empaque Armable)</h2>
+        <p class="modal-text">
+          Modelado técnico de empaque estructural desarrollado en SolidWorks utilizando el módulo de <strong>Chapa Metálica (Sheet Metal)</strong>. La pieza integra solapas de ensamble, ranuras de fijación por interferencia geométrica y dobladillos de refuerzo para simular las características físicas de un contenedor plegable de cartón.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Brida Base & Bridas de Arista:</strong> Construcción de la geometría principal y pestañas laterales de doblado.</li>
+          <li><strong>Dobladillos (Hems):</strong> Plegado de bordes superiores para aumentar la rigidez estructural.</li>
+          <li><strong>Operaciones de Desdoblar / Doblar:</strong> Ejecución de ranuras y cortes de precisión sobre el estado plano.</li>
+          <li><strong>Simetría de Funciones:</strong> Replicación paramétrica de solapas y cortes en cuatro ejes.</li>
+          <li><strong>Patrón Plano (Flat Pattern):</strong> Despliegue 2D listo para corte de suaje en manufactura real.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="CAJA(ISOMETRICO).png" alt="Vista Isométrica 3D">
+          <div class="gallery-caption">1. Vista Isométrica 3D (Caja Armada)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CAJA(DESDOBLADA).png" alt="Plano Desdoblado 2D">
+          <div class="gallery-caption">2. Desarrollo Plano (Flat Pattern / Suaje 2D)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CAJA(ARBOL-OP).png" alt="Árbol de Operaciones CAD">
+          <div class="gallery-caption">3. Árbol de Operaciones (SolidWorks FeatureTree)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTO 02: PICO (MODELO TRUPER) -->
+  <div id="picoModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Diseño 3D • Proyecto #02</div>
+        <h2 class="modal-title">Herramienta: Pico de Forja (Modelo Truper)</h2>
+        <p class="modal-text">
+          Modelado paramétrico avanzado de una herramienta manual agrícola/minera. La geometría combina formas forjadas complejas desarrolladas por recubrimientos (loft), cartelas estructurales de refuerzo y rotulado de marca en relieve sobre la cara cilíndrica del casquillo metálico.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Planos de Referencia & Recubrir (Loft):</strong> Transición geométrica continua a lo largo de perfiles en múltiples planos de referencia para conformar la púa curva y el escoplo plano.</li>
+          <li><strong>Nervio (Rib):</strong> Incorporación de nervios metálicos de refuerzo estructural en la transición del casquillo hacia las bocas de trabajo.</li>
+          <li><strong>Función Envolver (Wrap):</strong> Proyección y relieve del texto paramétrico "TRUPER" sobre la superficie cilíndrica curva del casquillo.</li>
+          <li><strong>Cortes y Salientes Extruidos:</strong> Vaciado ergonómico del mango de madera con rebajes de agarre antiderrapante.</li>
+          <li><strong>Redondeos y Chaflanes:</strong> Matizado de aristas vivas para simular un acabado de fundición y forja industrial.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="PICO(ISOMETRICO).png" alt="Vista Isométrica 3D del Pico">
+          <div class="gallery-caption">1. Vista Isométrica 3D (Herramienta Completa)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="PICO(ZOOM).png" alt="Detalle de Cabeza y Texto Truper">
+          <div class="gallery-caption">2. Zoom a Cabeza Forjada, Nervios y Texto "TRUPER"</div>
+        </div>
+        <div class="gallery-item">
+          <img src="PICO(ARBOL).png" alt="Árbol de Operaciones del Pico">
+          <div class="gallery-caption">3. Árbol de Operaciones (SolidWorks FeatureTree)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTO 03: BROCA / CORTADOR HELICOIDAL -->
+  <div id="brocaModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Diseño 3D • Proyecto #03</div>
+        <h2 class="modal-title">Broca / Cortador Helicoidal (Truper 3/4" - 0.750")</h2>
+        <p class="modal-text">
+          Diseño paramétrico de una herramienta de maquinado de alta precisión (cortador vertical / broca helicoidal). El modelado incluye el cálculo de la trayectoria de hélice para la remoción de viruta, labiado frontal de corte y grabado técnico de especificaciones sobre el vástago cilíndrico de sujeción.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Hélice / Espira & Corte por Barrido:</strong> Generación de la curva helicoidal paramétrica constante y barrido de perfil para moldear la acanaladura de expulsión de viruta.</li>
+          <li><strong>Matriz Circular:</strong> Replicación geométrica regular a 360° para duplicar los flautas y gavilanes de corte.</li>
+          <li><strong>Corte Extruido en Punta:</strong> Afilado frontal, ángulos de ataque y geometría de desahogo en los labios de corte frontales.</li>
+          <li><strong>Rebaje Plano de Sujeción:</strong> Vaciado plano en el vástago (Weldon) para asegurar el torque en el portaherramientas del centro de maquinado.</li>
+          <li><strong>Función Envolver (Wrap):</strong> Grabado técnico indeleble "TRUPER 3/4 0.750" en relieve sobre el cilindro posterior.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="BROCA(ISOMETRICO).png" alt="Vista Isométrica 3D de la Broca">
+          <div class="gallery-caption">1. Vista Isométrica (Grabado TRUPER 3/4" 0.750 y Vástago)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="BROCA(LATERAL).png" alt="Vista Frontal y de Labios de Corte">
+          <div class="gallery-caption">2. Vista Frontal 3D (Gaviles, Flautas y Labios de Corte Frontal)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="BROCA(ARBOL).png" alt="Árbol de Operaciones de la Broca">
+          <div class="gallery-caption">3. Árbol de Operaciones (SolidWorks FeatureTree)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTO 04: FOCOS Y BOMBILLAS -->
+  <div id="focoModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Diseño 3D • Proyecto #04</div>
+        <h2 class="modal-title">Focos y Bombillas (4 Variantes Geométricas)</h2>
+        <p class="modal-text">
+          Modelado paramétrico de iluminación industrial y doméstica en SolidWorks. El proyecto abarca 4 configuraciones distintas de bulbos basándose en operaciones de revolución de croquis, cortes helicoidales para la rosca estándar Edison (E26/E27), vaciados de pared delgada para el domo de cristal y elementos de contacto metálico.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Revolución de Saliente (Revolve):</strong> Generación del perfil base del bulbo y del casquillo metálico a partir de ejes de simetría central.</li>
+          <li><strong>Hélice / Espira & Barrido:</strong> Conformado preciso del roscado trapezoidal Edison sobre el casquillo de contacto.</li>
+          <li><strong>Vaciado (Shell) & Grosor de Cristal:</strong> Espesor de pared delgada uniforme para la ampolleta transparente.</li>
+          <li><strong>Barrido de Trayectoria 3D (Spline/Helicoidal):</strong> Modelado del tubo fluorescente continuo para la versión Ahorradora.</li>
+          <li><strong>Tabla de Configuraciones:</strong> Gestión de 4 variantes geométricas (Original OG, Ahorrador, Flama decorativa y 3 Picos).</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="FOCO(OG).png" alt="Foco Clásico OG">
+          <div class="gallery-caption">1. Modelo Principal: Foco Clásico Incandescente (OG)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="FOCO(AHORRADOR).png" alt="Foco Ahorrador">
+          <div class="gallery-caption">2. Variante 02: Foco Ahorrador (Tubo Espiral/Fluorescente)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="FOCO(FLAMA).png" alt="Foco Tipo Flama">
+          <div class="gallery-caption">3. Variante 03: Foco Tipo Flama (Vela Decorativa)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="FOCO(3PICOS).png" alt="Foco 3 Picos">
+          <div class="gallery-caption">4. Variante 04: Foco Geométrico Especial (3 Picos)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTO 05: COMPONENTE CIRCULAR PARAMÉTRICO -->
+  <div id="circuloModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Diseño 3D • Proyecto #05</div>
+        <h2 class="modal-title">Componente Circular Paramétrico (4 Configuraciones)</h2>
+        <p class="modal-text">
+          Estudio de diseño paramétrico enfocado en la creación de familias de piezas distribuidoras circulares. Mediante el uso estratégico de matrices circulares de funciones y la tabla de configuraciones de SolidWorks, se generan 4 variantes de ensamble simétrico variando el número de puertos cilíndricos y las propiedades físicas del material.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Barrido de Saliente (Sweep):</strong> Moldeado del conducto anular tubular continuo (toroide) como estructura de interconexión.</li>
+          <li><strong>Extrusión & Barrenado Concéntrico:</strong> Generación de los casquillos cilíndricos de paso con vaciado interior.</li>
+          <li><strong>Matriz Circular Paramétrica:</strong> Replicación angular equiespaciada a 360° con supresión y variación de instancias (6, 3, 2 y 1).</li>
+          <li><strong>Asignación de Materiales y Apariencias:</strong> Personalización de acabados de ingeniería (Acero Pulido, Cobre Recocido y Latón/Bronce).</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="CIRCULO(OG).png" alt="Configuración Principal 6 Casquillos">
+          <div class="gallery-caption">1. Modelo Principal: Matriz Circular de 6 Casquillos (Acero)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CIRCULO(MOD1).png" alt="Configuración 3 Casquillos">
+          <div class="gallery-caption">2. Variante 01: Matriz Circular de 3 Casquillos (Triangular)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CIRCULO(MOD2).png" alt="Configuración 2 Casquillos Cobre">
+          <div class="gallery-caption">3. Variante 02: Matriz Opuesta de 2 Casquillos (Material Cobre)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CIRCULO(MOD3).png" alt="Configuración 1 Casquillo Latón">
+          <div class="gallery-caption">4. Variante 03: Estructura de 1 Casquillo (Material Latón)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTO 06: RINES AUTOMOTRICES -->
+  <div id="rinModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Diseño 3D • Proyecto #06</div>
+        <h2 class="modal-title">Rines Automotrices (3 Versiones / Configuraciones)</h2>
+        <p class="modal-text">
+          Modelado mecánico y automotriz avanzado en SolidWorks. Se desarrollaron 3 configuraciones paramétricas de rines de aluminio y neumáticos, combinando operaciones de revolución de perfiles de llanta, aliviado de masa por matriz circular de radios y la creación de bandas de rodadura (tread pattern) concéntricas.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Revolución de Saliente (Revolve):</strong> Modelado del perfil de simetría de la llanta (cama, pestaña de ceja y masa central).</li>
+          <li><strong>Corte Extruido & Matriz Circular:</strong> Vaciado aerodinámico de ventanas de ventilación y distribución radial de radios (5 brazos macizos vs. multirradio deportivo en 'V').</li>
+          <li><strong>Patrón de Banda de Rodadura (Tread):</strong> Extrusión helicoidal/lineal de tacos y hendiduras de drenaje sobre el neumático.</li>
+          <li><strong>Patrón de Barrenos de Sujeción:</strong> Arreglo circular de 5 barrenos concéntricos avellanados para birlos de maza.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="RIN(OG).png" alt="Rin Clásico 5 Brazos con Neumático">
+          <div class="gallery-caption">1. Modelo Principal: Rin Clásico de 5 Brazos con Neumático</div>
+        </div>
+        <div class="gallery-item">
+          <img src="RIN(DEPORTIVO).png" alt="Rin Deportivo Multirradio">
+          <div class="gallery-caption">2. Variante 01: Rin Deportivo Multirradio de Alto Rendimiento</div>
+        </div>
+        <div class="gallery-item">
+          <img src="RIN(INCOMPLETO).png" alt="Estructura CAD del Rin de Aluminio">
+          <div class="gallery-caption">3. Estructura CAD: Geometría de Rin de Aluminio (Sin Neumático)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALES DE ENSAMBLES 3D -->
+
+  <!-- MODAL ENSAMBLE 01: MOTOR V8 -->
+  <div id="motorModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Ensambles 3D • Ensamble #01</div>
+        <h2 class="modal-title">Ensamble Cinemático: Motor V8</h2>
+        <p class="modal-text">
+          Ensamble mecánico complejo desarrollado bajo la metodología <strong>Bottom-Up</strong> en SolidWorks. Se integran 8 sub-ensambles de pistón y biela montados sobre un cigüeñal central con codos a 90°. El bloque de cilindros utiliza un acabado acrílico/cristal semi-transparente para la validación visual de trayectorias cinemáticas y detección de interferencias.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones y Relaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Relaciones de Coincidencia y Concentricidad:</strong> Alineación del recorrido del pistón en los cilindros y articulación bulón-biela.</li>
+          <li><strong>Concentricidad de Muñones y Codos:</strong> Acoplamiento de la cabeza de biela con los apoyos desplazados del cigüeñal.</li>
+          <li><strong>Estudio de Movimiento (Motion Study):</strong> Verificación cinemática de la conversión de movimiento alternativo a rotativo.</li>
+          <li><strong>Transparencia de Cristal (Monoblock):</strong> Asignación de apariencia vítrea en el bloque para inspección interna.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="MOTOR(ENSAMBLAJE).png" alt="Ensamble General Motor V8">
+          <div class="gallery-caption">1. Ensamble General: Monoblock Transparente, Cigüeñal y 8 Pistones</div>
+        </div>
+        <div class="gallery-item">
+          <img src="MOTOR(LEVAS).png" alt="Cigüeñal Central V8">
+          <div class="gallery-caption">2. Componente 01: Cigüeñal Central con Muñones y Codos a 90°</div>
+        </div>
+        <div class="gallery-item">
+          <img src="MOTOR(PISTON1).png" alt="Biela Forjada">
+          <div class="gallery-caption">3. Componente 02: Biela Forjada (Cuerpo Estructural I-Beam y Cabezas)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="MOTOR(PISTON2).png" alt="Pistón de Compresión">
+          <div class="gallery-caption">4. Componente 03: Cabeza de Pistón (Ranuras de Anillos y Bulón)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ENSAMBLE 02: MECANISMO DE PÉNDULO -->
+  <div id="penduloModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Ensambles 3D • Ensamble #02</div>
+        <h2 class="modal-title">Mecanismo de Péndulo Oscilante</h2>
+        <p class="modal-text">
+          Ensamble cinemático que modela el comportamiento dinámico de oscilación libre. El mecanismo está conformado por un soporte de sustentación fijo, una maza/brazo pendular articulado y un pivote cilíndrico central de rotación que restringe los grados de libertad axiales mientras permite un barrido angular continuo.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones y Relaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Relaciones de Concentricidad (Coaxial):</strong> Alineación exacta del eje de rotación entre la base soporte y el buje pendular.</li>
+          <li><strong>Relaciones Coincidentes y de Paraleje:</strong> Restricción del juego axial plano manteniendo la rotación angular libre.</li>
+          <li><strong>Ajustes de Interferencia:</strong> Comprobación clearance-zero entre el pivote central de acero y el casquillo de articulación.</li>
+          <li><strong>Análisis de Propiedades de Masa:</strong> Localización del Centro de Gravedad (CG) para la simulación de periodo oscilatorio.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="PENDULO(OG).png" alt="Ensamble Isométrico del Péndulo (OG)" onerror="handleImgError(this, 'PENDULO(ENSAMBLE).png', 'Captura_de_pantalla_2026-12-15_210236.png')">
+          <div class="gallery-caption">1. Ensamble General: Vista Principal</div>
+        </div>
+        <div class="gallery-item">
+          <img src="PENDULO(SOPORTE).png" alt="Estructura CAD y Soporte" onerror="handleImgError(this, 'Captura de pantalla 2026-12-15 210513.png', 'Captura_de_pantalla_2026-12-15_210513.png')">
+          <div class="gallery-caption">2. Estructura CAD y Soporte</div>
+        </div>
+        <div class="gallery-item">
+          <img src="PENDULO(BASE).png" alt="Base Rígida" onerror="handleImgError(this, 'Captura de pantalla 2026-12-15 210348.png', 'Captura_de_pantalla_2026-12-15_210348.png')">
+          <div class="gallery-caption">3. Componente 01: Base Rígida de Sustentación</div>
+        </div>
+        <div class="gallery-item">
+          <img src="PENDULO(BOLA).png" alt="Masa Pendular / Bola" onerror="handleImgError(this, 'Captura de pantalla 2026-12-15 210415.png', 'Captura_de_pantalla_2026-12-15_210415.png')">
+          <div class="gallery-caption">4. Componente 02: Bola / Masa Pendular Oscilante</div>
+        </div>
+        <div class="gallery-item">
+          <img src="PENDULO(AGARRE).png" alt="Agarre / Pivote de Articulación" onerror="handleImgError(this, 'Captura de pantalla 2026-12-15 210439.png', 'Captura_de_pantalla_2026-12-15_210439.png')">
+          <div class="gallery-caption">5. Componente 03: Agarre / Pivote de Articulación</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ENSAMBLE 03: CARRETILLA INDUSTRIAL -->
+  <div id="carretillaModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Ensambles 3D • Ensamble #03</div>
+        <h2 class="modal-title">Carretilla Industrial (Ensamble Multipieza)</h2>
+        <p class="modal-text">
+          Modelado y ensamble completo de una carretilla de uso industrial en SolidWorks. El desarrollo incluye la tolva de chapa metálica estampada, el chasis de soporte tubular con pata de descanso, la rueda neumática armada sobre rin metálico y las empuñaduras ergonómicas de sujeción.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones y Relaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Módulo de Chapa Metálica / Estampado:</strong> Conformado de la tolva con bordes redondeados y pestañas de fijación por tornillería.</li>
+          <li><strong>Miembros de Soldadura / Tubería:</strong> Modelado del bastidor tubular continuo de soporte con patas de sustentación.</li>
+          <li><strong>Relaciones de Concentricidad y Coincidencia:</strong> Coaxialidad del eje de rodamiento en los barrenos del bastidor y centrado de la rueda.</li>
+          <li><strong>Sub-Ensamble de Rueda:</strong> Acoplamiento del neumático sobre el rin de acero mediante ajustes de superficie por contacto.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="CARRETILLA(CAJA).png" alt="Tolva / Caja de la Carretilla" onerror="handleImgError(this)">
+          <div class="gallery-caption">1. Componente 01: Tolva / Caja de Chapa Estampada</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CARRETILLA(BASE).png" alt="Base / Estructura Tubular" onerror="handleImgError(this)">
+          <div class="gallery-caption">2. Componente 02: Base y Chasis Tubular de Soporte</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CARRETILLA(LLANTA).png" alt="Neumático de Rueda" onerror="handleImgError(this)">
+          <div class="gallery-caption">3. Componente 03: Neumático / Rueda de Goma</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CARRETILLA(RIN).png" alt="Rin Metálico" onerror="handleImgError(this)">
+          <div class="gallery-caption">4. Componente 04: Rin Metálico de Acero</div>
+        </div>
+        <div class="gallery-item">
+          <img src="CARRETILLA(MANGO).png" alt="Mangos Ergonómicos" onerror="handleImgError(this)">
+          <div class="gallery-caption">5. Componente 05: Mangos / Empuñaduras de Sujeción</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ENSAMBLE 04: NAVE STAR WARS -->
+  <div id="naveModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Ensambles 3D • Ensamble #04</div>
+        <h2 class="modal-title">Nave Espacial Conceptual (Star Wars)</h2>
+        <p class="modal-text">
+          Diseño y ensamble tridimensional avanzado de una nave espacial inspirada en el universo de <strong>Star Wars</strong>. El modelo integra fuselaje central aerodinámico, alerones/alas con simetría modular, turbinas de propulsión y articulaciones mecánicas con restricciones de posición de alta precisión.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones y Relaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Modelado de Superficies & Sólidos Avanzados:</strong> Generación de curvas aerodinámicas de fuselaje mediante recubrimientos y operaciones de barrido.</li>
+          <li><strong>Relaciones de Posición Avanzadas:</strong> Simetría de sub-ensambles para las alas/alerones laterales y concentricidad en los ejes de turbinas.</li>
+          <li><strong>Mecanismo de Articulación Escamotear:</strong> Ajustes angulares de despliegue para los paneles solares y alerones de ataque.</li>
+          <li><strong>Gestión de Materiales y Renderizado:</strong> Acabados metálicos de titanio, paneles oscuros y detalles lumínicos en propulsores.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="NAVE(ENSAMBLE).png" alt="Ensamble General Nave Star Wars" onerror="handleImgError(this)">
+          <div class="gallery-caption">1. Ensamble General: Vista Isométrica 3D</div>
+        </div>
+        <div class="gallery-item">
+          <img src="NAVE(FICHA).png" alt="Ficha Técnica y Árbol de Operaciones" onerror="handleImgError(this)">
+          <div class="gallery-caption">2. Ficha Técnica CAD / Detalle de Componentes</div>
+        </div>
+        <div class="gallery-item">
+          <img src="NAVE(ART1).png" alt="Articulación y Detalle 01" onerror="handleImgError(this)">
+          <div class="gallery-caption">3. Sub-ensamble / Articulación Mecánica (Vista 01)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="NAVE(ART2).png" alt="Articulación y Detalle 02" onerror="handleImgError(this)">
+          <div class="gallery-caption">4. Sub-ensamble / Articulación Mecánica (Vista 02)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ENSAMBLE 05: F1 LOTUS 1968 -->
+  <div id="f1Modal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Ensambles 3D • Ensamble #05</div>
+        <h2 class="modal-title">Monoplaza F1 Lotus 49 (1968)</h2>
+        <p class="modal-text">
+          Reconstrucción histórica y modelado paramétrico avanzado de un automóvil de Fórmula 1 clásico en SolidWorks. El ensamble integra la estructura monocasco central, la carrocería aerodinámica de fibra de vidrio/aluminio, el sub-ensamble de chasis/esqueleto tubular y los trenes de acoplamiento mecánico del motor Cosworth.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones y Relaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Modelado de Superficies & Sólidos Avanzados:</strong> Generación de curvas aerodinámicas de la carrocería clásica mediante superficies de relleno y recubrimientos.</li>
+          <li><strong>Estructura Tubular de Chasís (Weldments):</strong> Definición del esqueleto tubular de suspensión y soportes de motor mediante miembros estructurales.</li>
+          <li><strong>Relaciones de Posición Avanzadas:</strong> Coincidencia y concentricidad para los acoplamientos del sistema de dirección, brazos de suspensión y transmisión.</li>
+          <li><strong>Ensamble Modular Maza y Tren Motriz:</strong> Integración de sub-ensambles mecánicos expuestos con verificación de interferencias dinámicas.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="F1(ENSAMBLE).png" alt="Ensamble General F1 Lotus" onerror="handleImgError(this)">
+          <div class="gallery-caption">1. Ensamble General: Vista Isométrica Completa (Principal)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="F1(CARROSERIA).png" alt="Carrocería Aerodinámica F1" onerror="handleImgError(this)">
+          <div class="gallery-caption">2. Componente 01: Carrocería Aerodinámica Estructurada</div>
+        </div>
+        <div class="gallery-item">
+          <img src="F1(CHASIS).png" alt="Chasís y Suspensión F1" onerror="handleImgError(this)">
+          <div class="gallery-caption">3. Componente 02: Chasís y Conjunto de Suspensión</div>
+        </div>
+        <div class="gallery-item">
+          <img src="F1(ESQUELETO).png" alt="Esqueleto Tubular / Bastidor CAD" onerror="handleImgError(this)">
+          <div class="gallery-caption">4. Componente 03: Esqueleto Tubular y Bastidor Estructural CAD</div>
+        </div>
+        <div class="gallery-item">
+          <img src="F1(ACOPLE).png" alt="Acoplamiento Mecánico y Transmisión" onerror="handleImgError(this)">
+          <div class="gallery-caption">5. Componente 04: Acoplamiento Mecánico y Transmisión</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROYECTO INTEGRADOR: JUGUETE AUTÓMATA (DRAGÓN) -->
+  <div id="automataModal" class="modal-overlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeActiveModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-badge">Proyecto Integrador • CAD 2</div>
+        <h2 class="modal-title">Juguete Autómata: Dragón Articulado de Madera</h2>
+        <p class="modal-text">
+          Proyecto final integrador de la asignatura CAD 2. Consiste en el diseño paramétrico y ensamble mecánico completo de un autómata cinemático. Mediante la rotación de una manivela manual y un árbol de levas excéntricas, se transforma el movimiento circular continuo en un patrón oscilatorio que acciona los seguidores para dar vida al aleteo y elevación dinámica del dragón.
+        </p>
+      </div>
+      <div class="tech-specs-box">
+        <div class="tech-specs-title">⚙️ Ficha Técnica de Operaciones y Relaciones (SolidWorks)</div>
+        <ul class="tech-specs-list">
+          <li><strong>Relaciones Mecánicas de Leva (Cam Mates):</strong> Acoplamiento del perfil de levas con los seguidores cilíndricos para la conversión cinemática rotación-traslación.</li>
+          <li><strong>Articulación de Alas y Figura:</strong> Ensamble por pivotes concéntricos y enlaces de palanca para el movimiento dinámico de aleteo.</li>
+          <li><strong>Módulos de Chapa y Estructura en Madera:</strong> Diseño de la caja bastidor con acoplamientos de ensamble de madera.</li>
+          <li><strong>Estudio de Movimiento y Animación:</strong> Simulación dinámica de ciclos de movimiento y verificación de cero interferencias en SolidWorks Motion.</li>
+        </ul>
+      </div>
+      <div class="modal-gallery">
+        <div class="gallery-item">
+          <img src="DRAGON(ENSAMBLE).png" alt="Ensamble General Dragón Autómata" onerror="handleImgError(this)">
+          <div class="gallery-caption">1. Ensamble General: Vista Isométrica Completa (Principal)</div>
+        </div>
+        <div class="gallery-item">
+          <img src="DRAGON(CUERPO).png" alt="Cuerpo Articulado del Dragón" onerror="handleImgError(this)">
+          <div class="gallery-caption">2. Componente 01: Cuerpo y Cabeza de la Figura Articulada</div>
+        </div>
+        <div class="gallery-item">
+          <img src="DRAGON(ALA).png" alt="Alas Articuladas del Dragón" onerror="handleImgError(this)">
+          <div class="gallery-caption">3. Componente 02: Alas Articuladas con Puntos de Pivote</div>
+        </div>
+        <div class="gallery-item">
+          <img src="DRAGON(LEBAS).png" alt="Árbol de Levas y Seguidores" onerror="handleImgError(this)">
+          <div class="gallery-caption">4. Componente 03: Árbol de Levas Excéntricas y Seguidores</div>
+        </div>
+        <div class="gallery-item">
+          <img src="DRAGON(CAJA).png" alt="Caja Bastidor del Mecanismo" onerror="handleImgError(this)">
+          <div class="gallery-caption">5. Componente 04: Caja Bastidor y Manivela del Mecanismo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleImgError(img, f1, f2) {
+      if (!img.dataset.tryCount) {
+        img.dataset.tryCount = "1";
+        if (f1) { img.src = f1; return; }
+      } else if (img.dataset.tryCount === "1") {
+        img.dataset.tryCount = "2";
+        if (f2) { img.src = f2; return; }
+      }
+      img.style.display = 'none';
+      if (img.nextElementSibling && img.nextElementSibling.classList.contains('card-thumb-placeholder')) {
+        img.nextElementSibling.style.display = 'flex';
+      }
+    }
+
+    function switchMainTab(tabId, btn) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.main-tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function switchSubTab(subTabId, btn) {
+      document.querySelectorAll('.sub-tab-view').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.sub-tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(subTabId).style.display = 'block';
+      btn.classList.add('active');
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeActiveModal() {
+      document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+        modal.classList.remove('active');
+      });
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeModalOnOuterClick(e) {
+      if (e.target.classList.contains('modal-overlay')) {
+        closeActiveModal();
+      }
+    }
+  </script>
+
+</body>
+</html>
